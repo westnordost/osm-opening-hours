@@ -90,7 +90,8 @@ internal fun StringWithCursor.nextIsRangeAndAdvance(lenient: Boolean): Boolean {
             it == '—' || // em dash
             it == '～' || // wave dash (used in Japanese)
             it == '〜' || // full-width tilde, sometimes used instead of the above
-            it == '到' || // chinese to
+            it == '到' || // chinese to (more conversational)
+            it == '至' || // chinese to (more formal/concise)
             it == '~'    // see above
         } != null ||
         ws > 0 && nextIsAndAdvance("to ", true) // thousands of usages!

@@ -46,6 +46,7 @@ private val lenientWeekdaysMap: Map<String, Weekday> by lazy {
         listOf("月", "火", "水", "木", "金", "土", "日"), // ja
         listOf("월", "화", "수", "목", "금", "토", "일"), // ko
         listOf("周一","周二","周三","周四","周五","周六","周日"), // zh
+        listOf("一","二","三","四","五","六","日"), // zh (short - just the numbers)
         // chinese, korean, japanese (full) - still quite short :-)
         listOf("月曜日", "火曜日", "水曜日", "木曜日", "金曜日", "土曜日", "日曜日"), // ja
         listOf("월요일", "화요일", "수요일", "목요일", "금요일", "토요일", "일요일"), // ko
