@@ -84,7 +84,6 @@ lenient:
   nor has a comment, nor has an explicit selector mode (e.g. `Mo-Th, May-Aug Fr-Sa`).
   [This is normally not allowed](https://wiki.openstreetmap.org/wiki/Key:opening_hours/specification#explain:additional_rule_separator).
   Strings like `May-Aug, Mo-Th` are interpreted as `May-Aug Mo-Th`.
-- rules may be separated by simply a whitespace instead of a `;` etc.. This is interpreted the same as a `,` rule separator
 
 #### Times
 

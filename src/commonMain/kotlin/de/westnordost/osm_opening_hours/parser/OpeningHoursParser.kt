@@ -36,18 +36,11 @@ private fun StringWithCursor.parseOpeningHours(lenient: Boolean): OpeningHours {
         val rules = ArrayList<Rule>()
         var ruleOperator = RuleOperator.Normal
         while (true) {
-            val c = cursor
             skipWhitespaces(lenient)
             rules.add(parseRule(ruleOperator, lenient))
-            val ws = skipWhitespaces(lenient)
+            skipWhitespaces(lenient)
             if (isAtEnd()) break
-            var ruleOp = parseRuleOperator(lenient)
-            if (cursor <= c) fail("Rule cannot be parsed")
-            // in lenient mode, we accept a simple white space as an additional-rule separator
-            if (ruleOp == null && lenient && ws > 0) {
-                ruleOp = RuleOperator.Additional
-            }
-            ruleOperator = ruleOp ?: fail("Expected rule separator")
+            ruleOperator = parseRuleOperator(lenient) ?: fail("Expected rule separator")
         }
         // don't allow completely empty rules
         if (rules.all { it.isEmpty() }) fail("Only empty rules are not allowed")
