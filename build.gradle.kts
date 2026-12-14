@@ -1,9 +1,9 @@
 import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 
 plugins {
-    kotlin("multiplatform") version "2.3.0"
-    id("com.vanniktech.maven.publish") version "0.36.0"
-    id("org.jetbrains.dokka") version "2.1.0"
+    kotlin("multiplatform") version "2.5.0"
+    id("com.vanniktech.maven.publish") version "0.37.0"
+    id("org.jetbrains.dokka") version "2.3.1"
 }
 
 repositories {
@@ -11,7 +11,7 @@ repositories {
 }
 
 group = "de.westnordost"
-version = "0.4.0"
+version = "0.5.0"
 
 kotlin {
 
@@ -40,24 +40,16 @@ kotlin {
     iosArm64()
 
     // native tier 2
-    macosX64()
-    iosX64()
     linuxX64()
     linuxArm64()
     watchosSimulatorArm64()
-    watchosX64()
-    watchosArm32()
     watchosArm64()
     tvosSimulatorArm64()
-    tvosX64()
     tvosArm64()
 
     // native tier 3
     mingwX64()
-    androidNativeArm32()
-    androidNativeArm64()
-    androidNativeX86()
-    androidNativeX64()
+    iosX64()
     watchosDeviceArm64()
 
     applyDefaultHierarchyTemplate()
@@ -67,13 +59,13 @@ kotlin {
         commonTest {
             dependencies {
                 implementation(kotlin("test"))
-                implementation("org.jetbrains.kotlinx:kotlinx-io-core:0.8.0")
+                implementation("org.jetbrains.kotlinx:kotlinx-io-core:0.9.3")
             }
         }
         jvmTest {
             dependencies {
-                implementation("ch.poole:OpeningHoursParser:0.28.2")
-                implementation("com.squareup.okhttp3:okhttp:5.0.0-alpha.14")
+                implementation("ch.poole:OpeningHoursParser:0.29.0")
+                implementation("com.squareup.okhttp3:okhttp:5.5.1")
             }
         }
     }

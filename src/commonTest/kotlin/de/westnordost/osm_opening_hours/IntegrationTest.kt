@@ -14,8 +14,9 @@ class IntegrationTest {
             .lineSequence()
             .drop(1)
             .filterNot { it.isBlank() }
-            .map { line ->
+            .mapNotNull { line ->
                 val t = line.lastIndexOf('\t')
+                if (t == -1) return@mapNotNull null
                 val oh = line.substring(1, t - 1)
                 val count = line.substring(t + 1).toInt()
                 OpeningHoursRow(oh, count)
