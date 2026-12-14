@@ -1,3 +1,13 @@
+## 0.5.0
+
+General:
+- be more strict than the specification for month ranges that loop around the end of the year to avoid ambiguity/invalid dates
+- added some convenience methods and getters
+
+Lenient parsing:
+- Understand more rule separators, e.g. ` and `
+- Understand more Chinese characters for weekdays and ranges
+
 ## 0.4.0
 
 Strict parsing:
