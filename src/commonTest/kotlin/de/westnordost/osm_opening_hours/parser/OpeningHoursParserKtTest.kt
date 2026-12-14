@@ -12,6 +12,7 @@ class OpeningHoursParserKtTest {
         assertFails { parse(";;;") }
         assertFails { parse("Mo Jan") }
         assertFails { parse("something") }
+        assertFails { parse("Mo 19:00 Tu 20:00") }
 
         assertEquals(
             OpeningHours(
@@ -142,6 +143,22 @@ class OpeningHoursParserKtTest {
                 )
             )),
             parse("Jun24:24/7", true)
+        )
+
+        assertEquals(
+            OpeningHours(
+                Rule(
+                    selector = Range(weekdays = listOf(Weekday.Monday), times = listOf(ClockTime(19,0)))
+                ),
+                Rule(
+                    selector = Range(
+                        weekdays = listOf(Weekday.Tuesday),
+                        times = listOf(ClockTime(20,0))
+                    ),
+                    ruleOperator = RuleOperator.Additional
+                ),
+            ),
+            parse("Mo 19:00 Tu 20:00", true)
         )
     }
 
